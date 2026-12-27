@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>SAR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+<div class="bg-blur" aria-hidden="true"></div>
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html">Home</a>
+  <a href="history.html">History</a>
+  <a href="MOD.html">Mode of Action</a>
+  <a href="StChem.html">Stereochemistry</a>
+  <a href="SAR.html">SAR</a>
+  <a href="THC.html">THC Analogues</a>
+  <a href="References.html">References</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+    <div class="w3-container w3-green">
+        <h1>Structure–Activity Relationship (SAR) </h1>
+
+    </div>
+
+    <div class="w3-content" style="max-width: 960px;">
+        <div class="w3-row-padding bg" id="SAR">
+            <div class="w3-col">
+                <p>Classical cannabinoid SAR is discussed in terms of five regions: the C3 side chain, phenolic
+                    hydroxyl, aromatic A ring, pyran B ring, and cyclohexenyl C ring (Bow and Rimoldi 2016). A critical
+                    point is that SAR “rules” are conditional: they depend on the scaffold, the receptor subtype, and
+                    the functional endpoint being measured.</p>
+                <figure class="w3-margin-0">
+                    <img src="Picture8.png" alt="Structure of delta-9 THC with colour coding and labelling"
+                        class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 8.0: Structure of delta-9 THC with colour coding and labelling
+                    </figcaption>
+                </figure>
+                <p>
+                    The C3 position of THC carries an n-pentyl (C5) side chain (Bow and Rimoldi 2016). SAR studies have
+                    established that the C3 aliphatic side chain plays a pivotal role in determining cannabinergic
+                    potency (Bow and Rimoldi 2016). Longer side chains generally increase affinity, but beyond a certain
+                    length, affinity may plateau or decrease, and selectivity also changes (Bow and Rimoldi 2016). The
+                    short-chain analogue THCV (C3 propyl) shows a 75% lower potency at CB1 (Pertwee 2008; Pertwee 2014).
+                    At CB1, THCV can behave as a neutral antagonist in vivo at low doses and as a CB1 agonist at higher
+                    doses; it is also a partial CB2 agonist (Pertwee 2008; Pertwee 2014). This is a good example of why
+                    SAR should not be reduced to “longer is stronger”: the same side-chain change can produce
+                    antagonist-like behaviour at low dose and agonist-like behaviour at high dose, and the effect may
+                    differ between CB1 and CB2. Both receptors are affected by side-chain length and branching, but CB2
+                    may tolerate bulkier or extended side chains better, providing a window for CB2-selective ligand
+                    design (Bow and Rimoldi 2016).
+                </p>
+
+                <figure class="w3-margin-0">
+                    <img src="Picture9.png"
+                        alt="Schematic relationship between THC analogue side chain length and CB1 affinity"
+                        class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 9.0: Schematic relationship between THC analogue side chain length and CB1 affinity
+                    </figcaption>
+                </figure>
+                <p>The C1 phenolic hydroxyl is a key hydrogen-bond donor/acceptor (Bow and Rimoldi 2016). Removal or
+                    alkylation of this hydroxyl usually causes a significant decrease in CB1 and CB2 affinity,
+                    indicating a conserved key hydrogen bond at both receptors (Bow and Rimoldi 2016). However, in some
+                    1-deoxy-11-hydroxy-Δ⁸-THC scaffolds, CB2 affinity can remain in the low nanomolar range (Ki = 0.5–18
+                    nM), suggesting CB2 binding can be partially compensated by other interactions when the phenolic
+                    hydroxyl is absent (Bow and Rimoldi 2016). This is a critical exception: if the phenolic hydroxyl is
+                    essential for CB1 but not absolutely required for CB2, then CB2 selectivity may be achievable by
+                    modifying a position that would be “forbidden” in a CB1-focused SAR. The rule is therefore not “the
+                    hydroxyl is always essential”, but “the hydroxyl is essential in the scaffolds and receptor contexts
+                    where it has been tested.” </p>
+                <br>
+                <p>
+                    The A ring contributes π–π or hydrophobic interactions through its electron cloud and substituents
+                    (Bow and Rimoldi 2016). The B ring contains the ring oxygen and 6,6-dimethyl groups characteristic
+                    of classical cannabinoids; ring opening or replacement can change efficacy and even convert partial
+                    agonism into antagonism or inverse agonism (Bow and Rimoldi 2016). The C ring contains the C9 methyl
+                    and Δ⁹ double bond, which affect conformational flexibility. Shifting the double bond (Δ⁸-THC)
+                    retains CB1/CB2 affinity but may change efficacy; C9 modification, such as 11-OH-THC, produces an
+                    active metabolite with efficacy at least as high as the parent (Bow and Rimoldi 2016; Pertwee 2014).
+                    A critical reading is that scaffold rigidity and ring chemistry are not just “background”: they can
+                    change the functional nature of the ligand, not only its affinity. CB2 may also have different
+                    preferences for C-ring substitutions or B-ring modifications; some Δ⁴ᵃ-THC analogues show
+                    CB2-selective binding and partial agonism, whereas Δ³-THC analogues retain CB1 binding (Bow and
+                    Rimoldi 2016). This supports the broader critical point that CB2 selectivity can come from scaffold
+                    rearrangement, not only from side-chain modification.
+                </p>
+                <figure class="w3-margin-0">
+                    <img src="Picture10.png"
+                       
+                        class="w3-image">
+                   
+                </figure>
+                <figure class="w3-margin-0">
+                    <img src="Picture11.png"
+                        alt="Comparison and structure of Delta-9 THC and its 3 analogues"
+                        class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                       Figure 10.0: Comparison and structure of Delta-9 THC and its 3 analogues
+                    </figcaption>
+                </figure>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+</body>
+
+</html>

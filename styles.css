@@ -1,0 +1,157 @@
+
+/* When the screen is less than 600 pixels wide, hide all links, except for the first one ("Home"). Show the link that contains should open and close the topnav (.icon) */
+@media screen and (max-width: 600px) {
+  .topnav a:not(:first-child) {display: none;}
+  .topnav a.icon {
+    float: right;
+    display: block;
+  }
+}
+
+/* The "responsive" class is added to the topnav with JavaScript when the user clicks on the icon. This class makes the topnav look good on small screens (display the links vertically instead of horizontally) */
+@media screen and (max-width: 600px) {
+  .topnav.responsive {position: relative;}
+  .topnav.responsive a.icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .topnav.responsive a {
+    float: none;
+    display: block;
+    text-align: left;
+  }
+}
+
+*{
+  font-family: 'Montserrat', 'Nunito Sans','DM Sans';
+}
+
+
+.topnav {
+  background-color: #333;
+  overflow: hidden;
+}
+
+.topnav a {
+  position: relative;
+  float: left;
+  display: block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.topnav a::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 2px;
+  background-color: #04AA6D; /* matches your .active green; change if desired */
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.topnav a:hover:not(.icon) {
+  background-color: transparent;
+ color: #8b3abb;
+}
+
+.topnav a:hover:not(.icon)::after,
+.topnav a.active::after {
+  transform: scaleX(1);
+}
+
+/* Keep the hamburger icon looking normal on hover */
+.topnav a.icon:hover {
+  background-color: #333;
+  color: #8b3abb;
+}
+
+/* Hide the link that should open and close the topnav on small screens */
+.topnav .icon {
+  display: none;
+}
+
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  font-family: 'Montserrat', 'Nunito Sans','DM Sans';
+
+}
+
+body {
+  position: relative;
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -24px; /* prevents white/transparent edges from blur */
+  z-index: -1;
+  background: url("bg.jpeg") center / cover no-repeat;
+  filter: blur(12px);
+  transform: translateZ(0); /* helps keep it steady on mobile/desktop */
+}
+
+.bg{
+ color: #f2f2f2;
+}
+
+img{
+  align-self: center;
+}
+
+
+/* Center figures, images, and captions inside .w3-col + smooth scroll-reveal */
+.w3-col figure {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  float: none !important;
+  width: 100%;
+  max-width: 700px;
+  margin: 20px auto !important;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+
+.w3-col figure.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.w3-col figure img {
+  display: block !important;
+  width: auto;
+  max-width: 100% !important;
+  height: auto;
+  margin: 0 auto !important;
+  mix-blend-mode: multiply;
+  filter: sepia(0.25) hue-rotate(65deg) saturate(0.9) brightness(0.94);
+}
+
+.w3-col figure figcaption {
+  text-align: center !important;
+  width: 100%;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .w3-col figure {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+

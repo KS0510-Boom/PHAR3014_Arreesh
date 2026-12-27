@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>References</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+    <div class="bg-blur" aria-hidden="true"></div>
+
+    <div class="topnav" id="myTopnav">
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <a href="MOD.html">Mode of Action</a>
+        <a href="StChem.html">Stereochemistry</a>
+        <a href="SAR.html">SAR</a>
+        <a href="THC.html">THC Analogues</a>
+        <a href="References.html">References</a>
+        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+    <div class="w3-container w3-green">
+        <h1>References</h1>
+
+    </div>
+
+    <div class="w3-content" style="max-width: 960px;">
+        <div class="w3-row-padding bg" id="StChem">
+            <div class="w3-col">
+                <ol class="w3-ol">
+                    <li>Bow, E.W. and Rimoldi, J.M. (2016) ‘The structure–function relationships of classical
+                        cannabinoids: CB1/CB2 modulation’, Perspectives in Medicinal Chemistry, 8, pp. 17–39. doi:
+                        10.4137/PMC.S32171.</li>
+                    <br>
+                    <li>Davis, M.P. (2013) ‘Cannabinoids’, Journal of Pain and Symptom Management, 46(1), pp. 142–149.
+                    </li>
+                    <br>
+                    <li>Gaoni, Y. and Mechoulam, R. (1964) ‘Isolation, structure, and partial synthesis of an active
+                        constituent of hashish’, Journal of the American Chemical Society, 86(8), pp. 1646–1647. doi:
+                        10.1021/ja01062a046.</li>
+                    <br>
+                    <li>Matsuda, L.A., Lolait, S.J., Brownstein, M.J., Young, A.C. and Bonner, T.I. (1990) ‘Structure of
+                        a cannabinoid receptor and functional expression of the cloned cDNA’, Nature, 346(6284), pp.
+                        561–564. doi: 10.1038/346561a0.</li>
+                    <br>
+                    <li>Munro, S., Thomas, K.L. and Abu-Shaar, M. (1993) ‘Molecular characterization of a peripheral
+                        receptor for cannabinoids’, Nature, 365(6441), pp. 61–65. doi: 10.1038/365061a0.</li>
+                    <br>
+                    <li>Pertwee, R.G. (2008) ‘The diverse CB1 and CB2 receptor pharmacology of three plant cannabinoids:
+                        Δ⁹-tetrahydrocannabinol, cannabidiol and Δ⁹-tetrahydrocannabivarin’, British Journal of
+                        Pharmacology, 153(2), pp. 199–215. doi: 10.1038/sj.bjp.0707442.</li>
+                    <br>
+                    <li>Pertwee, R.G. (ed.) (2014) Handbook of cannabis. Oxford: Oxford University Press.</li>
+                    <br>
+                    <li>Reggio, P.H., Panu, A.M. and Miles, S. (1993) ‘Characterization of a region of steric
+                        interference at the cannabinoid receptor using the active analog approach’, Journal of Medicinal
+                        Chemistry, 36(12), pp. 1761–1771. doi: 10.1021/jm00064a008.</li>
+                    <br>
+                    <li>National Center for Biotechnology Information (2026) PubChem Compound Summary for CID 2978,
+                        Dronabinol: 3D Conformer [Online image]. Available at: <a
+                            href="https://pubchem.ncbi.nlm.nih.gov/compound/2978" target="_blank"
+                            rel="noopener noreferrer">https://pubchem.ncbi.nlm.nih.gov/compound/2978</a> (Accessed: 26
+                        December 2026).</li>
+                    <br>
+
+
+
+
+
+
+                    <li>Showalter, V.M., Compton, D.R., Martin, B.R. and Abood, M.E., 1996. Evaluation of binding in a
+                        transfected cell line expressing a peripheral cannabinoid receptor (CB2): identification of
+                        cannabinoid receptor subtype selective ligands. Journal of Pharmacology and Experimental
+                        Therapeutics, 278(3), pp.989–999. doi.org</li>
+                    <br>
+                    <li>Natural History Museum, London ([nd]) Cannabis sativa [Watercolour]. Available at: <a
+                            href="https://fineartamerica.com/featured/cannabis-sativa-natural-history-museum-london.html"
+                            target="_blank"
+                            rel="noopener noreferrer">https://fineartamerica.com/featured/cannabis-sativa-natural-history-museum-london.html</a>
+                        (Accessed: 27 December 2026).</li>
+                    <br>
+                    <li>Ramos, J., Cruz, V.L., Martínez-Salazar, J., Campillo, N.E. and Páez, J.A. (2011) 'Dissimilar
+                        interaction of CB1/CB2 with lipid bilayers as revealed by molecular dynamics simulation',
+                        Physical Chemistry Chemical Physics, 13(9), pp. 3660–3668. Available at: <a
+                            href="https://doi.org/10.1039/C0CP01456G" target="_blank"
+                            rel="noopener noreferrer">https://doi.org/10.1039/C0CP01456G</a> (Accessed: 27 December
+                        2026).</li>
+                    <br>
+                    <li>Patel, M., Zheng, X., Akinfiresoye, L.R., Prioleau, C., Walker, T.D., Glass, M. and Marusich,
+                        J.A. (2024) 'Pharmacological evaluation of new generation OXIZID synthetic cannabinoid receptor
+                        agonists', European Journal of Pharmacology, 971, p. 176549. Available at: <a
+                            href="https://doi.org/10.1016/j.ejphar.2024.176549" target="_blank"
+                            rel="noopener noreferrer">https://doi.org/10.1016/j.ejphar.2024.176549</a> (Accessed: 27
+                        December 2026)</li>
+                </ol>
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+</body>
+
+</html>

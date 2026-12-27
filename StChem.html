@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>StereoChemistry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+<div class="bg-blur" aria-hidden="true"></div>
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html">Home</a>
+  <a href="history.html">History</a>
+  <a href="MOD.html">Mode of Action</a>
+  <a href="StChem.html">Stereochemistry</a>
+  <a href="SAR.html">SAR</a>
+  <a href="THC.html">THC Analogues</a>
+  <a href="References.html">References</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+    <div class="w3-container w3-green">
+        <h1>Stereochemistry </h1>
+        <p>Why only (-)-trans-Δ⁹-THC is “the THC”</p>
+    </div>
+
+    <div class="w3-content" style="max-width: 960px;">
+        <div class="w3-row-padding bg" id="StChem">
+            <div class="w3-col">
+                <p>Natural Δ⁹-THC has the (-)-trans-(6aR, 10aR) configuration and a negative specific optical rotation
+                    (Gaoni and Mechoulam 1964; Pertwee 2014). The trans relationship at 6a and 10a, and the (6aR, 10aR)
+                    absolute configurations, are the two key stereochemical features (Pertwee 2014). A critical point is
+                    that stereochemistry is not a naming detail: it is a binding determinant. If the configuration is
+                    changed, the molecule may still be “THC-like” in formula, but it is no longer the same
+                    pharmacological entity.</p>
+
+                <br>
+                <p>
+                    (-)-trans-Δ⁹-THC binds CB1 and CB2 with low nanomolar affinity, and it has higher affinity than its
+                    (+)-cis (6aS, 10aS) enantiomer (Pertwee 2008; Reggio, Panu and Miles 1993). The preparation of the
+                    cis-(+)-stereoisomer and comparison with the natural counterpart provided decisive evidence for
+                    stereospecific binding at cannabinoid receptors (Pertwee 2008). More directly, in Δ³-THC analogues,
+                    the (S)+(-) isomer has a Ki of 5 nM at hCB1, while the (R)-(-) isomer has a Ki of 29 nM — an
+                    approximately 6-fold difference (Reggio, Panu and Miles 1993). The enantiomer of (-)-trans-Δ⁹-THC,
+                    (+)-trans-Δ⁹-THC had a Ki of over 1000 nM(Showalter et al., 1996). This raises a critical question:
+                    why study the low-affinity enantiomers at all? The answer is that they serve as a negative control.
+                    If an effect disappears when the configuration is inverted, that strongly suggests receptor-mediated
+                    stereoselective binding, not nonspecific membrane perturbation (Pertwee 2008). The inactive or
+                    low-affinity enantiomer is therefore not a failed drug; it is evidence.
+                </p>
+
+                <figure class="w3-margin-0">
+                    <img src="Picture6.png" alt="delta-9 THC and its isomers" class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 6.0: delta-9 THC and its isomers
+                    </figcaption>
+                </figure>
+                <p>Both CB1 and CB2 recognise the (-)-trans configuration as the high-affinity form, but the two
+                    receptors may differ in tolerance of “wrong” configurations (Pertwee 2008; Bow and Rimoldi 2016).
+                    Overall, the (-)-trans configuration is the high-affinity form at both receptors; (+)-cis or
+                    configuration-inverted analogues show reduced affinity at both, with the magnitude depending on
+                    receptor subtype and ligand scaffold (Pertwee 2008; Bow and Rimoldi 2016). A critical implication is
+                    that stereochemical SAR is receptor-dependent but not receptor-exclusive: both CB1 and CB2 care
+                    about configuration, but they may not care to the same degree. This is why a single “active
+                    enantiomer” claim should be tested separately at CB1 and CB2, rather than assumed from one receptor
+                    to the other. </p>
+                <figure class="w3-margin-0">
+                    <img src="Picture7.png" alt="Stereoselective activity at receptors" class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 7.0:Stereoselective activity at receptors
+                    </figcaption>
+                </figure>
+                <p>
+                    Finally, the clinical use of dronabinol and nabilone shows that resolution of enantiomers is not
+                    always a simple yes/no decision (Davis 2013). The active enantiomer is central, but formulation,
+                    metabolism, and dose also affect exposure.
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+</body>
+
+</html>

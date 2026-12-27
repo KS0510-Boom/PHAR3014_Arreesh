@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>THC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+<div class="bg-blur" aria-hidden="true"></div>
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html">Home</a>
+  <a href="history.html">History</a>
+  <a href="MOD.html">Mode of Action</a>
+  <a href="StChem.html">Stereochemistry</a>
+  <a href="SAR.html">SAR</a>
+  <a href="THC.html">THC Analogues</a>
+  <a href="References.html">References</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+    <div class="w3-container w3-green">
+        <h1>THC Analogues</h1>
+
+    </div>
+
+    <div class="w3-content" style="max-width: 960px;">
+        <div class="w3-row-padding bg" id="THC">
+            <div class="w3-col">
+                <p>Dronabinol is synthetic (-)-trans-Δ⁹-THC, the same enantiomer as natural THC (Davis 2013; Pertwee
+                    2014). It is a CB1/CB2 partial agonist and is used clinically for AIDS-related anorexia and weight
+                    loss and for chemotherapy-induced nausea and vomiting (CINV) (Davis 2013). Its limitations include
+                    low and highly variable oral bioavailability (4%–35%), significant first-pass metabolism, and
+                    psychoactive side effects such as sedation, dizziness, and perceptual changes that limit dose
+                    escalation (Davis 2013). Critically, dronabinol shows that “using the natural ligand” is not
+                    automatically the best strategy: the molecule is pharmacologically valid, but its pharmacokinetic
+                    profile is a major constraint. A critical website should separate “does it bind the target?” from
+                    “does it reach the target reliably in patients?”</p>
+
+                <br>
+                <p>
+                    Nabilone is a synthetic analogue of THC with a 9-keto group and a 1,1-dimethylheptyl side chain
+                    instead of the pentyl and C9 methyl groups of THC (Davis 2013; Pertwee 2014). It is a CB1/CB2
+                    partial agonist and is FDA-approved for CINV; it is also used in some regions as an adjunct for
+                    chronic pain (Davis 2013). Nabilone retains CB1-mediated psychoactive side effects such as sedation,
+                    dizziness, and ataxia, showing that “partial agonist” does not mean “no central side effects” (Davis
+                    2013). This is an important critical comparison: nabilone is not simply “better THC”. It has higher
+                    potency and better metabolic stability, but it also illustrates that improving potency does not
+                    solve the central side-effect problem if the drug still engages CB1.
+                </p>
+
+                <figure class="w3-margin-0">
+                    <img src="Picture12.png" alt="Comparison of Delta-9 THC and nabilone" class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 11.0: Comparison of Delta-9 THC and nabilone
+                    </figcaption>
+                </figure>
+                <p>Nabiximols (normally sold as Sativex) is an oromucosal spray with THC: CBD ≈ 1:1, approved in several
+                    countries for multiple sclerosis-related spasticity and as an adjunct for chronic neuropathic pain;
+                    it is not FDA-approved (Davis 2013). Its rationale is “THC provides CB1/CB2 partial agonism, while
+                    CBD modulates THC side effects”: CBD can act as a negative allosteric modulator or weak antagonist
+                    at CB1, reducing THC psychoactivity without eliminating therapeutic effects, thereby improving the
+                    therapeutic window (Pertwee 2008; Davis 2013). Critically, nabiximols is not a SAR optimisation of
+                    THC itself; it is a combination strategy. That raises a different question from “which functional
+                    group should be changed?”: it asks whether the therapeutic window can be improved by
+                    co-administering a second pharmacological agent that modulates the same receptor system. </p>
+                <br>
+                <p>
+                    Unlike medicinal analogues, synthetic cannabinoid receptor agonists (SCRAs) such as JWH series and
+                    AB-FUBINACA are usually CB1/CB2 full agonists with much higher potency than THC and lack the
+                    “buffering” of partial agonism (Pertwee 2014). They are associated with severe psychiatric symptoms,
+                    seizures, and cardiovascular events (Pertwee 2014). In SAR terms, their indole/indazole core + long
+                    side chain + amide/ester linker is completely different from the classical THC scaffold, yet their
+                    CB1 efficacy is extremely high (Pertwee 2014). This is the strongest critical warning in the THC
+                    story: “stronger CB1 agonism” does not equal “a better drug”. It may equal a more dangerous drug.
+                    Dronabinol, nabilone, and nabiximols represent three different analogue strategies: no modification;
+                    side-chain/C9 modification; and combination with CBD (Davis 2013). If the goal is to retain CB1/CB2
+                    therapeutic effects but remove psychoactivity, the critical question is whether SAR should reduce
+                    CB1 efficacy, increase CB2 selectivity, or exploit CB1 biased signalling (Pertwee 2008; Bow and
+                    Rimoldi 2016). The history of THC analogues is a testing ground for these strategies, and the
+                    evidence does not yet support a simple answer.
+                </p>
+                <figure class="w3-margin-0">
+                    <img src="Picture14.jpg"
+                        alt="Concentration response curves for G-alpha-i dissociation(blue) and beta arrestin(red) translocation(Patel et al.2024)"
+                        class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 12.0:Concentration response curves for G-alpha-i dissociation(blue) and beta
+                        arrestin(red) translocation(Patel et al.2024)
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+</body>
+
+</html>

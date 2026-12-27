@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>History</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+<div class="bg-blur" aria-hidden="true"></div>
+    <div class="topnav" id="myTopnav">
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <a href="MOD.html">Mode of Action</a>
+        <a href="StChem.html">Stereochemistry</a>
+        <a href="SAR.html">SAR</a>
+        <a href="THC.html">THC Analogues</a>
+        <a href="References.html">References</a>
+
+        <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+            <i class="fa fa-bars"></i>
+        </a>
+    </div>
+    <div class="w3-container w3-green">
+        <h1>History</h1>
+    </div>
+
+    <div class="w3-content" style="max-width: 960px;">
+        <div class="w3-row-padding bg" id="history">
+            <div class="w3-col">
+                <p>Cannabis use can be traced back at least 5,000 years, with early written records in ancient Chinese
+                    pharmaceutical texts for pain relief and antispasmodic purposes (Pertwee 2014). In the 19th century,
+                    the Irish physician William O’Shaughnessy systematically observed cannabis effects in India on
+                    rheumatic pain and infant convulsions, one of the earlier medicinal records in Western scientific
+                    literature (Pertwee 2014). A critical point is that these early observations were empirical and
+                    whole-organism based: they could describe what cannabis did, but not why. That gap matters because
+                    the history of THC is not simply a chronology of discoveries; it is a story about how a plant
+                    extract became a molecular pharmacology problem.</p>
+                <figure class="w3-margin-0">
+                    <img src="Picture3.png" alt="Cannabis" class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 3:Cannabis Sativa,Bengal.Watercolour.Source:Natural History Museum, London(n,d)
+                    </figcaption>
+                </figure>
+                <p>In 1964, Raphael Mechoulam’s laboratory isolated and elucidated the structure of
+                    (-)-trans-Δ⁹-tetrahydrocannabinol (Δ⁹-THC) from hashish, confirming it as the main psychoactive
+                    constituent of cannabis (Gaoni and Mechoulam 1964). This was the first active component of cannabis
+                    whose constitution was fully elucidated, and it allowed researchers to study a single molecule
+                    rather than a crude extract. In 1965, the same laboratory completed the total synthesis of
+                    (±)-Δ⁹-THC, and subsequent resolution of the (+)- and (−)-enantiomers laid the foundation for later
+                    stereochemical studies (Gaoni and Mechoulam 1964; Pertwee 2014). Critically, this “ligand-first”
+                    sequence is unusual in modern drug discovery: THC was already a well-studied tool molecule long
+                    before its receptor was identified. The important question is therefore not only “when was THC
+                    discovered?” but “what could and could not be explained before the receptor existed?”</p>
+                <br>
+                <p>
+                    In 1988, Howlett and colleagues provided evidence for a G protein-coupled receptor (GPCR) in brain
+                    that responds to cannabinoids in a stereoselective manner (Pertwee 2008). In 1990, Matsuda et al.
+                    cloned and expressed a cDNA encoding this GPCR, now known as the CB1 receptor (Matsuda et al. 1990).
+                    In 1993, Munro, Thomas and Abu-Shaar cloned a second receptor, CB2, which is not expressed in the
+                    brain but is found in macrophages in the marginal zone of spleen (Munro, Thomas and Abu-Shaar 1993).
+                    The discovery of CB1 and CB2 advanced THC pharmacology from whole-animal behaviour to the molecular
+                    level of receptor–ligand–signalling pathway (Pertwee 2008). A critical reading of this timeline
+                    shows why the 26-year gap between THC’s structural elucidation and CB1 cloning is scientifically
+                    significant: without a receptor, THC’s effects could be described pharmacologically but not
+                    explained mechanistically. The later discovery of CB1 and CB2 did not merely add two names to the
+                    literature; it changed the questions researchers could ask, from “what does THC do?” to “which
+                    receptor, which signalling pathway, and which cell type mediates this effect?”
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+</body>
+
+</html>

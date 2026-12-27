@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Mode Of Action</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+
+    <div class="bg-blur" aria-hidden="true"></div>
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html">Home</a>
+  <a href="history.html">History</a>
+  <a href="MOD.html">Mode of Action</a>
+  <a href="StChem.html">Stereochemistry</a>
+  <a href="SAR.html">SAR</a>
+  <a href="THC.html">THC Analogues</a>
+  <a href="References.html">References</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+    <div class="w3-container w3-green">
+        <h1>Mode of Action </h1>
+        <p>What THC does at CB1 and CB2</p>
+    </div>
+
+    <div class="w3-content" style="max-width: 960px;">
+        <div class="w3-row-padding bg" id="MOD">
+            <div class="w3-col">
+                <p>CB1 and CB2 are both Gi/o-coupled GPCRs that inhibit adenylyl cyclase and reduce intracellular cAMP
+                    (Pertwee 2008; Bow and Rimoldi 2016). CB1 is mainly expressed in the central nervous system, while
+                    CB2 is mainly expressed on immune cells (Pertwee 2008). This expression difference is the first
+                    critical point: CB1 and CB2 are not interchangeable names for “the cannabinoid receptor”. They are
+                    separate targets with different tissue distributions, different physiological roles, and different
+                    pharmacological responses to the same ligand.</p>
+                <br>
+                <p>
+                    Δ⁹-THC is a partial agonist at CB1 and CB2, with Ki values in the low nanomolar range (Pertwee 2008;
+                    Bow and Rimoldi 2016). Reported values are approximately Ki = 41 nM at CB1 and 36 nM at CB2, or 40.7
+                    nM at CB1 and 36.4 nM at CB2 (Bow and Rimoldi 2016). Because it is a partial agonist, its maximal
+                    effect is lower than that of full agonists such as CP55940, and in systems with high endogenous
+                    cannabinoid tone, THC can even behave as a functional antagonist (Pertwee 2008). This is a useful
+                    place to think critically about the word “partial”: partial agonism does not mean “weak” in every
+                    context. The functional outcome depends on receptor expression level, receptor reserve, and
+                    endogenous cannabinoid tone (Pertwee 2008). In neurons with high CB1 expression, a lower Emax can
+                    still produce significant effects; in immune cells with low CB2 expression, the same partial agonism
+                    may be almost invisible. The apparent contradiction between “THC is only a partial agonist” and “THC
+                    produces clear psychoactive effects” is therefore resolved by context, not by contradiction.
+                </p>
+
+                <figure class="w3-margin-0">
+                    <img src="Picture4.png" alt="Superposition of CB1 and CB2" class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 4.0: Superposition of CB1 and CB2 Structures, showing N and C terminal(Ramos et.al 2011)
+                    </figcaption>
+                </figure>
+                <p>At CB1, THC produces the classical effects: psychoactivity, analgesia, antiemesis, and appetite
+                    stimulation (Pertwee 2008). At CB2, THC is a partial agonist, but its agonist efficacy is generally
+                    weaker, and the immunomodulatory and anti-inflammatory effects of THC cannot be explained solely by
+                    CB2 agonism (Pertwee 2008; Bow and Rimoldi 2016). This asymmetry is important: it would be an
+                    oversimplification to claim that “THC acts on CB1 for brain effects and CB2 for immune effects.” CB2
+                    may contribute to some effects such as altered cytokine release, but the evidence does not support a
+                    clean one-receptor-one-effect model. </p>
+                <figure class="w3-margin-0">
+                    <img src="Picture5.png" alt="Signaling pathway activated by THC and CB1" class="w3-image">
+                    <figcaption class="w3-small w3-text-grey w3-margin-top">
+                        Figure 5.0: Signalling pathway activated by THC at CB1(blue) and CB2 (green) receptors.
+                    </figcaption>
+                </figure>
+                <p>
+                    CB1 activation inhibits adenylyl cyclase, reduces cAMP, and regulates K⁺ and Ca²⁺ channels, thereby
+                    reducing neurotransmitter release (Pertwee 2008; Bow and Rimoldi 2016). THC as an exogenous partial
+                    agonist interferes with fine spatiotemporal endocannabinoid regulation, rather than simply turning a
+                    pathway on or off (Pertwee 2008). This is the key mechanistic insight: the endocannabinoid system is
+                    a retrograde, activity-dependent modulatory system, and THC does not reproduce its precision. That
+                    helps explain why THC’s effects are broad and dose-dependent, and why “more CB1 activation” is not
+                    automatically “more therapeutic benefit.”
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+    </script>
+</body>
+
+</html>

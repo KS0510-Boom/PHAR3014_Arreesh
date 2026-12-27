@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+  var figures = document.querySelectorAll(".w3-col figure");
+
+  if (!("IntersectionObserver" in window)) {
+    figures.forEach(function (fig) { fig.classList.add("is-visible"); });
+    return;
+  }
+
+  var observer = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target); // animate once
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  figures.forEach(function (fig) {
+    observer.observe(fig);
+  });
+});
+</script>
+
+<body>
+<div class="bg-blur" aria-hidden="true"></div>
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html">Home</a>
+  <a href="history.html">History</a>
+  <a href="MOD.html">Mode of Action</a>
+  <a href="StChem.html">Stereochemistry</a>
+  <a href="SAR.html">SAR</a>
+  <a href="THC.html">THC Analogues</a>
+  <a href="References.html">References</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+
+<div class="w3-container w3-green">
+  <h1>Home</h1>
+</div>
+
+<div class="w3-content" style="max-width: 960px;">
+  <div class="w3-row-padding bg" id="home">
+    <div class="w3-col">
+      <p>Δ⁹-Tetrahydrocannabinol (Δ⁹-THC) is the principal psychoactive organic compound found in Cannabis sativa, with the chemical formula C₂₁H₃₀O₂ (Gaoni and Mechoulam 1964). THC is a meroterpenoid that acts as a partial agonist at two G protein-coupled cannabinoid receptors: CB1, primarily expressed in the central nervous system, and CB2, mainly found on immune cells (Matsuda et al. 1990; Munro, Thomas and Abu-Shaar 1993; Pertwee 2008). Through these receptors, THC modulates neurotransmitter release and immune signalling, and it has physiological and pharmacological roles in pain, appetite stimulation, antiemesis, muscle relaxation, and immunomodulation (Pertwee 2008; Davis 2013). To exert these effects, THC must bind stereoselectively to CB1 and CB2, which can be distinguished by their tissue distribution, downstream signalling, and relative sensitivity to THC’s structure (Pertwee 2008; Bow and Rimoldi 2016).</p>
+
+      <figure>
+        <img src="Picture1.png" alt="3D ball and stick" class="w3-image">
+        <figcaption class="w3-small w3-text-grey w3-margin-top">
+          Figure 1.0 : 3D ball and stick conformer of delta 9-THC generated in PubChem 3D conformer view(National Center for Biotechnology Information 2026)
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="Picture2.png" alt="Structure of THC" class="w3-image">
+        <figcaption class="w3-small w3-text-grey w3-margin-top">
+          Figure 2.0: 2D structure of THC
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<script>
+function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+}
+</script>
+</body>
+</html>
